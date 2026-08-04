@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ozodbek Eshboboev</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #000;
+      background: #fff;
+      padding: 0;
+    }
+    
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    header h1 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    
+    header p {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 14px;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    nav button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: #999;
+      font-weight: 400;
+      font-size: 14px;
+      text-transform: capitalize;
+      transition: color 0.2s;
+    }
+    
+    nav button.active {
+      color: #000;
+      font-weight: 500;
+    }
+    
+    nav button:hover {
+      color: #000;
+    }
+    
+    main {
+      min-height: 300px;
+    }
+    
+    .section {
+      display: none;
+    }
+    
+    .section.active {
+      display: block;
+    }
+    
+    .subsection-nav {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 0.75rem;
+    }
+    
+    .subsection-nav button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-size: 14px;
+      color: #999;
+      font-weight: 400;
+      text-transform: capitalize;
+      transition: color 0.2s;
+    }
+    
+    .subsection-nav button.active {
+      color: #000;
+      font-weight: 500;
+    }
+    
+    .filters {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      font-size: 13px;
+    }
+    
+    .filters button {
+      background: #f5f5f5;
+      color: #000;
+      border: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 13px;
+      text-transform: capitalize;
+      transition: all 0.2s;
+    }
+    
+    .filters button.active {
+      background: #333;
+      color: #fff;
+      font-weight: 500;
+    }
+    
+    .filters button:hover {
+      background: #e0e0e0;
+    }
+    
+    .filters button.active:hover {
+      background: #333;
+    }
+    
+    .item {
+      margin-bottom: 1.25rem;
+    }
+    
+    .item-title {
+      margin: 0 0 0.25rem;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    
+    .item-author {
+      margin: 0 0 0.25rem;
+      font-size: 13px;
+      color: #666;
+    }
+    
+    .item-note {
+      margin: 0;
+      font-size: 13px;
+      color: #999;
+    }
+    
+    .item-meta {
+      margin: 0;
+      font-size: 13px;
+      color: #666;
+    }
+    
+    h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    h3:first-child {
+      margin-top: 0;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      font-size: 15px;
+    }
+    
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e0e0e0;
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ozodbek Eshboboev</h1>
+      <p>Public policy, economics, markets</p>
+    </header>
+    
+    <nav id="main-nav">
+      <button class="nav-btn active" data-section="home">home</button>
+      <button class="nav-btn" data-section="reading">reading</button>
+      <button class="nav-btn" data-section="writing">writing</button>
+      <button class="nav-btn" data-section="listening">listening</button>
+      <button class="nav-btn" data-section="projects">projects</button>
+      <button class="nav-btn" data-section="watching">watching</button>
+    </nav>
+    
+    <main>
+      <!-- Home -->
+      <div id="home" class="section active">
+        <p>Rising sophomore at Amherst College. Interested in public policy, economics, and the dynamics of markets.</p>
+        <p>Currently researching US-Central Asia critical minerals policy at the Center for the National Interest in Washington, DC.</p>
+        <p>This site is a place to share my thinking and what I'm doing—reading, writing, and building.</p>
+      </div>
+      
+      <!-- Reading -->
+      <div id="reading" class="section">
+        <div class="subsection-nav">
+          <button class="subsub-btn active" data-subsection="books">books</button>
+          <button class="subsub-btn" data-subsection="papers">papers</button>
+          <button class="subsub-btn" data-subsection="articles">articles</button>
+        </div>
+        
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">all</button>
+          <button class="filter-btn" data-filter="day">day</button>
+          <button class="filter-btn" data-filter="week">week</button>
+          <button class="filter-btn" data-filter="month">month</button>
+        </div>
+        
+        <div id="reading-items"></div>
+      </div>
+      
+      <!-- Writing -->
+      <div id="writing" class="section">
+        <div id="writing-items"></div>
+      </div>
+      
+      <!-- Listening -->
+      <div id="listening" class="section">
+        <h3>Podcasts</h3>
+        <div id="podcasts-list"></div>
+        
+        <h3>Music</h3>
+        <div id="music-list"></div>
+        
+        <h3>Audiobooks</h3>
+        <div id="audiobooks-list"></div>
+      </div>
+      
+      <!-- Projects -->
+      <div id="projects" class="section">
+        <div id="projects-items"></div>
+      </div>
+      
+      <!-- Watching -->
+      <div id="watching" class="section">
+        <h3>Movies</h3>
+        <div id="movies-list"></div>
+        
+        <h3>Videos</h3>
+        <div id="videos-list"></div>
+      </div>
+    </main>
+    
+    <footer>
+      <p>Built with simplicity in mind.</p>
+    </footer>
+  </div>
+  
+  <script>
+    // ============================================
+    // EDIT THIS DATA SECTION TO UPDATE YOUR SITE
+    // ============================================
+    
+    const DATA = {
+      books: [
+        { title: 'Nudge', author: 'Richard H. Thaler & Cass R. Sunstein', dateRead: '2026-07-15', note: 'This book is great' },
+        { title: 'Eichmann in Jerusalem', author: 'Hannah Arendt', dateRead: '2026-06-20', note: 'This book is great' },
+        { title: 'The Origins of Totalitarianism', author: 'Hannah Arendt', dateRead: '2026-05-10', note: 'This book is great' },
+        { title: 'Between Past and Future', author: 'Hannah Arendt', dateRead: '2026-04-05', note: 'This book is great' },
+        { title: 'The Metamorphosis', author: 'Franz Kafka', dateRead: '2026-03-18', note: 'This book is great' },
+        { title: 'The Stranger', author: 'Albert Camus', dateRead: '2026-02-28', note: 'This book is great' },
+      ],
+      papers: [
+        { title: 'Policy Brief Placeholder 1', author: 'Author', dateRead: '2026-07-01', note: 'This book is great' },
+        { title: 'Policy Brief Placeholder 2', author: 'Author', dateRead: '2026-06-01', note: 'This book is great' },
+      ],
+      articles: [
+        { title: 'Article Placeholder 1', author: 'Author', dateRead: '2026-07-10', note: 'This book is great' },
+        { title: 'Article Placeholder 2', author: 'Author', dateRead: '2026-06-15', note: 'This book is great' },
+      ],
+      essays: [
+        { title: 'Essay on Central Asia Policy', date: '2026-07', platform: 'Telegram' },
+        { title: 'Critical Minerals and US Strategy', date: '2026-06', platform: 'Telegram' },
+      ],
+      projects: [
+        { title: 'Big Cousin, Small Cousin', description: 'Leadership community engagement project', date: '2026-05' },
+        { title: 'US-Central Asia Critical Minerals Policy', description: 'Policy research and analysis', date: '2026-07' },
+      ],
+      podcasts: [
+        { title: 'Podcast Placeholder 1' },
+        { title: 'Podcast Placeholder 2' },
+      ],
+      music: [
+        { title: 'Music Placeholder 1' },
+        { title: 'Music Placeholder 2' },
+      ],
+      audiobooks: [
+        { title: 'Audiobook Placeholder 1' },
+        { title: 'Audiobook Placeholder 2' },
+      ],
+      movies: [
+        { title: 'Movie Placeholder 1' },
+        { title: 'Movie Placeholder 2' },
+      ],
+      videos: [
+        { title: 'Video Placeholder 1' },
+        { title: 'Video Placeholder 2' },
+      ],
+    };
+    
+    // ============================================
+    // END DATA SECTION
+    // ============================================
+    
+    let currentSection = 'home';
+    let currentReadingSubsection = 'books';
+    let currentFilter = 'all';
+    
+    function renderReadingItems() {
+      let items = DATA[currentReadingSubsection];
+      
+      if (currentFilter !== 'all') {
+        const now = new Date('2026-07-30');
+        items = items.filter(item => {
+          const dateRead = new Date(item.dateRead);
+          const diff = Math.floor((now - dateRead) / (1000 * 60 * 60 * 24));
+          
+          if (currentFilter === 'day') return diff < 1;
+          if (currentFilter === 'week') return diff < 7;
+          if (currentFilter === 'month') return diff < 30;
+          return true;
+        });
+      }
+      
+      const html = items.map(item => `
+        <div class="item">
+          <p class="item-title">${item.title}</p>
+          <p class="item-author">${item.author}</p>
+          <p class="item-note">${item.note}</p>
+        </div>
+      `).join('');
+      
+      document.getElementById('reading-items').innerHTML = html;
+    }
+    
+    function renderWriting() {
+      const html = DATA.essays.map(essay => `
+        <div class="item">
+          <p class="item-title">${essay.title}</p>
+          <p class="item-meta">${essay.platform} · ${essay.date}</p>
+        </div>
+      `).join('');
+      
+      document.getElementById('writing-items').innerHTML = html;
+    }
+    
+    function renderListening() {
+      const podcastsHtml = DATA.podcasts.map(p => `<div class="item"><p class="item-title">${p.title}</p></div>`).join('');
+      const musicHtml = DATA.music.map(m => `<div class="item"><p class="item-title">${m.title}</p></div>`).join('');
+      const audiobooksHtml = DATA.audiobooks.map(a => `<div class="item"><p class="item-title">${a.title}</p></div>`).join('');
+      
+      document.getElementById('podcasts-list').innerHTML = podcastsHtml;
+      document.getElementById('music-list').innerHTML = musicHtml;
+      document.getElementById('audiobooks-list').innerHTML = audiobooksHtml;
+    }
+    
+    function renderProjects() {
+      const html = DATA.projects.map(project => `
+        <div class="item">
+          <p class="item-title">${project.title}</p>
+          <p class="item-author">${project.description}</p>
+          <p class="item-note">${project.date}</p>
+        </div>
+      `).join('');
+      
+      document.getElementById('projects-items').innerHTML = html;
+    }
+    
+    function renderWatching() {
+      const moviesHtml = DATA.movies.map(m => `<div class="item"><p class="item-title">${m.title}</p></div>`).join('');
+      const videosHtml = DATA.videos.map(v => `<div class="item"><p class="item-title">${v.title}</p></div>`).join('');
+      
+      document.getElementById('movies-list').innerHTML = moviesHtml;
+      document.getElementById('videos-list').innerHTML = videosHtml;
+    }
+    
+    function showSection(section) {
+      document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+      document.getElementById(section).classList.add('active');
+      
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-section="${section}"]`).classList.add('active');
+      
+      currentSection = section;
+      
+      if (section === 'reading') {
+        renderReadingItems();
+      } else if (section === 'writing') {
+        renderWriting();
+      } else if (section === 'listening') {
+        renderListening();
+      } else if (section === 'projects') {
+        renderProjects();
+      } else if (section === 'watching') {
+        renderWatching();
+      }
+    }
+    
+    function switchReadingSubsection(subsection) {
+      currentReadingSubsection = subsection;
+      
+      document.querySelectorAll('.subsub-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-subsection="${subsection}"]`).classList.add('active');
+      
+      currentFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      
+      renderReadingItems();
+    }
+    
+    function setFilter(filter) {
+      currentFilter = filter;
+      
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-filter="${filter}"]`).classList.add('active');
+      
+      renderReadingItems();
+    }
+    
+    // Event listeners
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        showSection(e.target.dataset.section);
+      });
+    });
+    
+    document.querySelectorAll('.subsub-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        switchReadingSubsection(e.target.dataset.subsection);
+      });
+    });
+    
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        setFilter(e.target.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>
